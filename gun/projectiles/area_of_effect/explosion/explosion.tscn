@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=3 uid="uid://chxdb14a2p461"]
+
+[ext_resource type="PackedScene" uid="uid://depx0gooqfh44" path="res://assets/projectiles/area_of_effect/area_of_attack.tscn" id="1_hxbro"]
+[ext_resource type="Script" path="res://assets/projectiles/area_of_effect/explosion/explosion.gd" id="2_fxhle"]
+[ext_resource type="PackedScene" uid="uid://dlnybh3slrhx0" path="res://assets/projectiles/area_of_effect/explosion/explosion_particles.tscn" id="3_jsia5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fc3s2"]
+radius = 22.0
+
+[node name="ExplosionAOE" instance=ExtResource("1_hxbro")]
+monitorable = false
+script = ExtResource("2_fxhle")
+particles = ExtResource("3_jsia5")
+damage = 40
+
+[node name="CollisionShape2D" parent="." index="0"]
+shape = SubResource("CircleShape2D_fc3s2")

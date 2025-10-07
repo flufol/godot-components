@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://b8fh03t8ds4ax"]
+
+[ext_resource type="PackedScene" uid="uid://dwgi2ijfxlvpe" path="res://assets/projectiles/base/projectile.tscn" id="1_etlxv"]
+[ext_resource type="Texture2D" uid="uid://cqf2jpi725cu6" path="res://assets/projectiles/projectile.png" id="2_yjjn6"]
+[ext_resource type="Script" uid="uid://boqidml420lmb" path="res://assets/projectiles/movement/projectile_movement_pattern_boomerang.gd" id="3_yf4mu"]
+
+[node name="Projectile" instance=ExtResource("1_etlxv")]
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("2_yjjn6")
+
+[node name="ProjectileMovementPatternBoomerang" type="Node" parent="." index="4"]
+script = ExtResource("3_yf4mu")
+metadata/_custom_type_script = ExtResource("3_yf4mu")

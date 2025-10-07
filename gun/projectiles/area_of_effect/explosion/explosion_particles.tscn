@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://dlnybh3slrhx0"]
+
+[ext_resource type="Texture2D" uid="uid://fl346bw1d3sb" path="res://assets/projectiles/area_of_effect/simple_explosion.png" id="1_fib3q"]
+[ext_resource type="Script" path="res://assets/oneshot_particles.gd" id="2_vj03o"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3yvyw"]
+particles_animation = true
+particles_anim_h_frames = 6
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_aouc5"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.491803)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_q5pff"]
+gradient = SubResource("Gradient_aouc5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7f0sp"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 3.0
+spread = 180.0
+initial_velocity_min = 50.51
+initial_velocity_max = 50.51
+gravity = Vector3(0, 0, 0)
+color_initial_ramp = SubResource("GradientTexture1D_q5pff")
+anim_speed_min = 3.53
+anim_speed_max = 3.53
+
+[node name="ExplosionParticles" type="GPUParticles2D"]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_3yvyw")
+emitting = false
+amount = 14
+one_shot = true
+explosiveness = 1.0
+visibility_rect = Rect2(-93.5088, -88.7167, 187.889, 185.434)
+texture = ExtResource("1_fib3q")
+process_material = SubResource("ParticleProcessMaterial_7f0sp")
+script = ExtResource("2_vj03o")

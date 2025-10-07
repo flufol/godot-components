@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://depx0gooqfh44"]
+
+[ext_resource type="Script" path="res://assets/projectiles/area_of_effect/area_of_attack.gd" id="1_prt60"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m5t57"]
+
+[node name="AreaOfAttack" type="Area2D"]
+collision_layer = 32
+collision_mask = 4
+script = ExtResource("1_prt60")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_m5t57")
+
+[node name="TickTimer" type="Timer" parent="."]
+one_shot = true
